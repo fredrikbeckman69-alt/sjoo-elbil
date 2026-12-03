@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-02T17:43:33.127Z",
-  "overallStatus": "acceptable",
-  "summary": "Vissa externa tjänster har förhöjd svarstid. Lokal svensk ortsdatabas och syntetisk vägnätsmodell hanterar rutter automatiskt utan störning.",
+  "updatedAt": "2026-12-03T19:50:29.454Z",
+  "overallStatus": "stable",
+  "summary": "Samtliga nätverksresurser och externa API:er fungerar optimalt.",
   "activeFallbackStrategy": "Multi-tier fallback aktiv: 1. Lokal ortsdatabas -> 2. LocalStorage -> 3. Photon -> 4. Haversine 1.25x vägmodell",
   "endpoints": [
     {
       "name": "OSRM Route Engine",
       "status": "healthy",
       "statusCode": 200,
-      "latencyMs": 803,
+      "latencyMs": 750,
       "error": null
     },
     {
       "name": "Photon Geocoding (Komoot)",
       "status": "healthy",
       "statusCode": 200,
-      "latencyMs": 621,
+      "latencyMs": 846,
       "error": null
     },
     {
       "name": "Nominatim Geocoding (OSM)",
-      "status": "unreachable",
-      "statusCode": 0,
-      "latencyMs": 6002,
-      "error": "This operation was aborted"
+      "status": "healthy",
+      "statusCode": 200,
+      "latencyMs": 516,
+      "error": null
     },
     {
       "name": "User Data Cloud Sync (Restful API Dev)",
       "status": "healthy",
       "statusCode": 200,
-      "latencyMs": 447,
+      "latencyMs": 342,
       "error": null
     },
     {
       "name": "GitHub Pages Production",
       "status": "healthy",
       "statusCode": 200,
-      "latencyMs": 85,
+      "latencyMs": 262,
       "error": null
     }
   ]
