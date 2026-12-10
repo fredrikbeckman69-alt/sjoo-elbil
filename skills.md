@@ -118,4 +118,13 @@ Projektöversikt och riktlinjer för utveckling av applikationen för mätning o
   - Webbläsaren har därmed redan etablerat TLS/DNS-handslag innan användaren klickar på "Beräkna rutt".
 - **Felhantering & Användarupplevelse:**
   - Systemfel och nätverksfel får **aldrig** visas som råa tekniska felmeddelanden (såsom `"Failed to fetch"` eller `"NetworkError"`).
-  - De ska alltid översättas till informativa, handlingsinriktade svenska instruktioner.
+  - De ska alltid översättas till informativa, handlingsinriktade svenska instruktioner.
+
+---
+
+## 7. Beräkningsresurser — Google Colab MCP i Första Hand (OBLIGATORISKT)
+> **"Alla AI-agenter ska ALLTID i första hand använda Google Colab MCP för beräkningar och resurskrävande körningar — inte den lokala datorns CPU eller GPU. Om kvoterna tar slut på Google Colab MCP ska den här datorns lokala hårdvara användas igen."**
+
+* **Alltid Google Colab MCP i första hand:** Använd alltid **Google Colab MCP** som primär körmiljö för tunga skript, databearbetning, beräkningar, AI/ML-träning, inferens och annan resurskrävande exekvering istället för att belasta den här lokala datorns CPU eller GPU.
+* **Avlasta lokal hårdvara:** Så länge det finns tillgänglig kvot på Google Colab MCP ska lokal CPU och GPU sparas.
+* **Automatisk återgång vid slut på kvoter:** Om kvoterna (compute units, GPU/CPU-gränser eller sessionstid) tar slut på **Google Colab MCP** ska agenten falla tillbaka på **den här datorns lokala hårdvara (CPU/GPU)** igen och kort informera användaren, tills Colab-kvoterna finns tillgängliga igen.
